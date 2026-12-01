@@ -182,8 +182,8 @@ if (not hasattr(builtins, "olcbchecker_bypass_a_or_d_check")) or not builtins.ol
         print ("You can only specify the host address or the device name, not both")
         
 #  check that a target node is configured
-if (not hasattr(builtins, "olcbchecker_bypass_a_or_d_check")) or not builtins.olcbchecker_bypass_a_or_d_check:
-    if not targetnodeid :
-        print ("A target node ID must be configured. See the -t option or targetnodeid symbol value")
-        options()
-        sys.exit(2)
+# if (not hasattr(builtins, "olcbchecker_bypass_a_or_d_check")) or not builtins.olcbchecker_bypass_a_or_d_check:
+#     if not targetnodeid :
+#         print ("A target node ID must be configured. See the -t option or targetnodeid symbol value")
+#         options()
+#         sys.exit(2)
