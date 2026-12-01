@@ -203,7 +203,8 @@ def check():
     try :
         xmlschema.validate('tempCDI.xml', schemaLocation)
     except Exception as e:
-        logger.warning("Failure - CDI XML did not validate: "+str(e))
+        logger.warning("Failure - CDI XML did not validate against schema "+schemaLocation)
+        logger.warning("   Diagnostics information: "+str(e))
         return 3
     
     if retval == 0 :
