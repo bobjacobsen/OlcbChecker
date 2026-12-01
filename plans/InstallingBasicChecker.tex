@@ -184,7 +184,7 @@ r return
 \end{verbatim}
 
 At a minimum, you should define how to connect to your OpenLCB network,
-and the Node ID of the device you want to check.
+and the Node ID of the device you want to check. 
 
 To change the Node ID, select the``change setting" option and work through the prompts:
 
@@ -213,10 +213,15 @@ r return
 \end{verbatim}
 
 Get the proper value from either a label on the device, or from its documentation.
-\footnote{Some checks, but not all, can determine the node ID themselves if you leave
-    the value as None. This is only reliable if there's just one node on your OpenLCB
-    network.  Note that some OpenLCB hubs and serial adapters 
-    add a node of their own to the node being checked.}
+\footnote{If you don't
+            define the Node ID of the device you want to check, and there is only one 
+            node on the network, the checker will use some OpenLCB exchanges to find 
+            the node ID of that single node and continue with that. This process prejudges
+            that the node will pass some of the basic frame and message level checks, which 
+            may not be true.
+            Note that some OpenLCB hubs and serial adapters 
+            add a node of their own to the node being checked, in which case this 
+            mechanism won't work reliably.}
 
 There are currently two ways to connect the program to your OpenLCB network:
 \begin{enumerate}
