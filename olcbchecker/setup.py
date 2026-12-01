@@ -33,7 +33,12 @@ if configure.hostname is not None :
 else :
     from openlcb.canbus.seriallink import SerialLink
     interface = SerialLink()
-    interface.connect(configure.devicename)
+    try :
+        interface.connect(configure.devicename)
+    except Exception as e:
+        logger.warning("Failed to open serial port "+configure.devicename+", cannot continue")
+        import sys
+        sys.exit(10)
     
 if trace >= 20 :
     logger.debug("RM, SM are message level receive and send; RL, SL are link (frame) interface; RR, SR are raw socket interface")
